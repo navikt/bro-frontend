@@ -21,7 +21,12 @@ export const flervalgV4Config = defineVariantConfig({
       fieldId: "naarTilbakeHvorforMerEnnSeksManederFlervalg",
       isRequired: true,
       conditionallyAddIf: (formValues) =>
-        formValues.naarTilbakeTilJobbenIntervallFlervalg === "6_til_8_mnd" ||
+        formValues.naarTilbakeTilJobbenIntervallFlervalg === "6_til_8_mnd",
+    },
+    {
+      fieldId: "naarTilbakeHvorforNiManederEllerMerFlervalg",
+      isRequired: true,
+      conditionallyAddIf: (formValues) =>
         formValues.naarTilbakeTilJobbenIntervallFlervalg === "9_mnd_eller_mer",
     },
   ],
@@ -34,5 +39,7 @@ export const flervalgV4Config = defineVariantConfig({
       fieldSchemas.naarTilbakeTilJobbenIntervallFlervalg,
     naarTilbakeHvorforMerEnnSeksManederFlervalg:
       fieldSchemas.naarTilbakeHvorforMerEnnSeksManederFlervalg,
+    naarTilbakeHvorforNiManederEllerMerFlervalg:
+      fieldSchemas.naarTilbakeHvorforNiManederEllerMerFlervalg,
   } satisfies Partial<Record<KartleggingsspormalFormFieldId, z.ZodType>>),
 });

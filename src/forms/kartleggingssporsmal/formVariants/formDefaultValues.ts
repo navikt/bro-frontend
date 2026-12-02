@@ -25,6 +25,7 @@ const formDefaultValuesByFormVariant: {
     arbeidsgiverFaarDuOppfolgingFlervalg: "",
     naarTilbakeTilJobbenIntervallFlervalg: "",
     naarTilbakeHvorforMerEnnSeksManederFlervalg: "",
+    naarTilbakeHvorforNiManederEllerMerFlervalg: "",
   },
   FLERVALG_FRITEKST_V1: {
     tilbakeTilJobbenHvorSannsynligFlervalg: "",

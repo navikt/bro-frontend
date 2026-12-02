@@ -73,29 +73,25 @@ describe("getValidationSchemaForVariant", () => {
     it.each([
       "under_3_mnd",
       "3_til_5_mnd",
-    ])("does not require the follow-up for %s", (option) => {
+    ])("does not require any follow-up for %s", (option) => {
       const result = schema.safeParse({
         ...filledValues,
         naarTilbakeTilJobbenIntervallFlervalg: option,
-        naarTilbakeHvorforMerEnnSeksManederFlervalg: "",
       });
 
       expect(result.success).toBe(true);
     });
 
     it.each([
-      "6_til_8_mnd",
-      "9_mnd_eller_mer",
-    ])("requires the follow-up for %s", (option) => {
+      ["6_til_8_mnd", "naarTilbakeHvorforMerEnnSeksManederFlervalg"],
+      ["9_mnd_eller_mer", "naarTilbakeHvorforNiManederEllerMerFlervalg"],
+    ])("requires only the matching follow-up for %s", (option, followUp) => {
       const result = schema.safeParse({
         ...filledValues,
         naarTilbakeTilJobbenIntervallFlervalg: option,
-        naarTilbakeHvorforMerEnnSeksManederFlervalg: "",
       });
 
-      expect(issuePaths(result)).toEqual([
-        "naarTilbakeHvorforMerEnnSeksManederFlervalg",
-      ]);
+      expect(issuePaths(result)).toEqual([followUp]);
     });
   });
 

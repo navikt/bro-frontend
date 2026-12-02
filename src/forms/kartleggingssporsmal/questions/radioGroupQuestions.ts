@@ -1,5 +1,14 @@
 import type { RadioGroupQuestion } from "@/components/form-components/RadioGroup";
 
+const naarTilbakeHvorforLangSykmeldingOptions = [
+  { id: "behandling", label: "Planlagt eller pågående behandling" },
+  {
+    id: "manglende_tilpasning",
+    label: "Manglende eller uklare muligheter for tilpasning på arbeidsplassen",
+  },
+  { id: "andre_forhold", label: "Andre forhold" },
+] as const;
+
 export const radioGroupQuestions = {
   tilbakeTilJobbenHvorSannsynligFlervalg: {
     type: "RADIO_GROUP",
@@ -89,15 +98,13 @@ export const radioGroupQuestions = {
     type: "RADIO_GROUP",
     label: "Hva er grunnen til at du tror det blir mer enn seks måneder?",
     description: null,
-    options: [
-      { id: "behandling", label: "Planlagt eller pågående behandling" },
-      {
-        id: "manglende_tilpasning",
-        label:
-          "Manglende eller uklare muligheter for tilpasning på arbeidsplassen",
-      },
-      { id: "andre_forhold", label: "Andre forhold" },
-    ],
+    options: [...naarTilbakeHvorforLangSykmeldingOptions],
+  },
+  naarTilbakeHvorforNiManederEllerMerFlervalg: {
+    type: "RADIO_GROUP",
+    label: "Hva er grunnen til at du tror det blir ni måneder eller mer?",
+    description: null,
+    options: [...naarTilbakeHvorforLangSykmeldingOptions],
   },
 } as const satisfies Record<string, RadioGroupQuestion>;
 
