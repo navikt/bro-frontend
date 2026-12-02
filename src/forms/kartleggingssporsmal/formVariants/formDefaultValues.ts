@@ -20,6 +20,12 @@ const formDefaultValuesByFormVariant: {
     naarTilbakeTilJobbenFlervalg: "",
     naarTilbakeHvorforMerEnnSeksManederFlervalg: "",
   },
+  FLERVALG_V4: {
+    mulighetForTilbakeTilJobbenFlervalg: "",
+    arbeidsgiverFaarDuOppfolgingFlervalg: "",
+    naarTilbakeTilJobbenIntervallFlervalg: "",
+    naarTilbakeHvorforMerEnnSeksManederFlervalg: "",
+  },
   FLERVALG_FRITEKST_V1: {
     tilbakeTilJobbenHvorSannsynligFlervalg: "",
     tilbakeTilJobbenLiteSannsynligBegrunnelse: "",

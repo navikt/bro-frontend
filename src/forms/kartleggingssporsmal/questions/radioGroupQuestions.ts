@@ -73,6 +73,18 @@ export const radioGroupQuestions = {
       { id: "3b", label: "Mer enn seks måneder" },
     ],
   },
+  naarTilbakeTilJobbenIntervallFlervalg: {
+    type: "RADIO_GROUP",
+    label: "Hvor lenge tror du at du kommer til å være sykmeldt?",
+    description:
+      "Vi vil vite hva du selv tenker. Ta utgangspunkt fra dagen du ble sykmeldt og frem til du tror du er helt tilbake i jobb.",
+    options: [
+      { id: "under_3_mnd", label: "Under 3 måneder" },
+      { id: "3_til_5_mnd", label: "3-5 måneder" },
+      { id: "6_til_8_mnd", label: "6-8 måneder" },
+      { id: "9_mnd_eller_mer", label: "9 måneder eller mer" },
+    ],
+  },
   naarTilbakeHvorforMerEnnSeksManederFlervalg: {
     type: "RADIO_GROUP",
     label: "Hva er grunnen til at du tror det blir mer enn seks måneder?",
