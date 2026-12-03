@@ -37,6 +37,7 @@ Backend for å hente kandidatstatus og sende kartleggingsspørsmål.
 [Meroppfølging backend repo](https://github.com/navikt/meroppfolging-backend)
 
 Brukte endepunkter:
+
 - **GET** `/api/v1/kartleggingssporsmal/kandidat-status`
 - **POST** `/api/v1/kartleggingssporsmal`
 
@@ -47,6 +48,7 @@ Brukte endepunkter:
 Personvernlig survey etter at kandidaten har sendt inn svarene.
 
 Brukte endepunkter:
+
 - **POST** `/api/lumi/feedback` (intern route i frontend)
 - **POST** `/api/tokenx/v1/feedback` (Lumi API, videresending fra frontend)
 
