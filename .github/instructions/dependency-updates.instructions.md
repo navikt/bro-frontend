@@ -1,5 +1,6 @@
 ---
-applyTo: "**/package.json,**/package-lock.json,**/pnpm-lock.yaml,**/pnpm-workspace.yaml,**/yarn.lock,**/*.gradle.kts,**/*.gradle,**/libs.versions.toml,**/gradle-wrapper.properties,**/pom.xml,**/Dockerfile*,.github/workflows/*.yml,.github/workflows/*.yaml,**/action.yml,**/action.yaml"
+
+applyTo: "**/package.json,**/package-lock.json,**/pnpm-lock.yaml,**/pnpm-workspace.yaml,**/yarn.lock,**/_.gradle.kts,**/_.gradle,**/libs.versions.toml,**/gradle-wrapper.properties,**/pom.xml,**/Dockerfile*,.github/workflows/_.yml,.github/workflows/_.yaml,**/action.yml,**/action.yaml"
 excludeAgent: "cloud-agent"
 ---
 
