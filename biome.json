@@ -14,7 +14,10 @@
       "!dist",
       "!build",
       "!.github/skills/**/scripts",
-      "!nais"
+      "!nais",
+      "!.github/aw",
+      "!.github/workflows/*.lock.yml",
+      "!**/*.md"
     ]
   },
   "formatter": {
