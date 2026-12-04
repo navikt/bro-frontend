@@ -2,11 +2,12 @@
 
 import { Alert, Button, Heading } from "@navikt/ds-react";
 import { logger } from "@navikt/next-logger";
-import { revalidateLogic } from "@tanstack/form-core";
+import { revalidateLogic, type StandardSchemaV1 } from "@tanstack/form-core";
 import { useState } from "react";
 import { logTaxonomyEvent } from "@/analytics/logTaxonomyEvent";
 import { getValidationSchemaForVariant } from "@/forms/kartleggingssporsmal/formVariants/formVariants";
 import { renderFieldsToIncludeInFormInOrder } from "@/forms/kartleggingssporsmal/formVariants/renderFieldsToIncludeInForm";
+import type { FormValuesForVariant } from "@/forms/kartleggingssporsmal/formVariants/types/FormValues";
 import type { FormVariant } from "@/forms/kartleggingssporsmal/formVariants/types/FormVariant";
 import { useAppForm } from "@/hooks/form";
 import { submitFormAction } from "@/services/meroppfolging/actions/submitFormAction";
@@ -34,11 +35,14 @@ export default function KartleggingssporsmalForm({
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [submitError, setSubmitError] = useState<boolean>(false);
 
+  const validationSchema: StandardSchemaV1<FormValuesForVariant<FormVariant>> =
+    getValidationSchemaForVariant(formVariant);
+
   const form = useAppForm({
     defaultValues: getFormDefaultValuesForFormVariant(formVariant),
     validationLogic: revalidateLogic(),
     validators: {
-      onDynamic: getValidationSchemaForVariant(formVariant),
+      onDynamic: validationSchema,
     },
     onSubmit: async ({ value }) => {
       try {
