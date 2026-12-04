@@ -1,7 +1,10 @@
 "use client";
 
-import type { EventName, TaxonomyEvent } from "@navikt/analytics-types";
-import { getAnalyticsInstance } from "@navikt/nav-dekoratoren-moduler";
+import {
+  type EventName,
+  getAnalyticsInstance,
+  type TaxonomyEvent,
+} from "@navikt/nav-dekoratoren-moduler";
 import { isLocalOrDemo } from "@/env-variables/envHelpers";
 
 const logger = getAnalyticsInstance("bro-frontend");
