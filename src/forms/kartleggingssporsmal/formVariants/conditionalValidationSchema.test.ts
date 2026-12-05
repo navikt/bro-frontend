@@ -62,6 +62,39 @@ describe("getValidationSchemaForVariant", () => {
     },
   );
 
+  describe("FLERVALG_V4", () => {
+    const schema = getValidationSchemaForVariant("FLERVALG_V4");
+    const filledValues = {
+      ...getFormDefaultValuesForFormVariant("FLERVALG_V4"),
+      mulighetForTilbakeTilJobbenFlervalg: "kommer_tilbake",
+      arbeidsgiverFaarDuOppfolgingFlervalg: "ja",
+    };
+
+    it.each([
+      "under_3_mnd",
+      "3_til_5_mnd",
+    ])("does not require any follow-up for %s", (option) => {
+      const result = schema.safeParse({
+        ...filledValues,
+        naarTilbakeTilJobbenIntervallFlervalg: option,
+      });
+
+      expect(result.success).toBe(true);
+    });
+
+    it.each([
+      ["6_til_8_mnd", "naarTilbakeHvorforMerEnnSeksManederFlervalg"],
+      ["9_mnd_eller_mer", "naarTilbakeHvorforNiManederEllerMerFlervalg"],
+    ])("requires only the matching follow-up for %s", (option, followUp) => {
+      const result = schema.safeParse({
+        ...filledValues,
+        naarTilbakeTilJobbenIntervallFlervalg: option,
+      });
+
+      expect(issuePaths(result)).toEqual([followUp]);
+    });
+  });
+
   describe("hidden text fields", () => {
     const schema = getValidationSchemaForVariant("FLERVALG_FRITEKST_V4");
     const tooLongText = "a".repeat(TEXT_AREA_MAX_LENGTH + 1);

@@ -97,6 +97,24 @@ describe("renderFieldsToIncludeInForm", () => {
     expect(fieldIdsWithFilledValues).toEqual(expectedFieldIds);
   });
 
+  it.each([
+    ["under_3_mnd", []],
+    ["6_til_8_mnd", ["naarTilbakeHvorforMerEnnSeksManederFlervalg"]],
+    ["9_mnd_eller_mer", ["naarTilbakeHvorforNiManederEllerMerFlervalg"]],
+  ] as const)("FLERVALG_V4 renders the follow-up matching %s", (option, followUps) => {
+    const fieldIds = renderFieldsToIncludeInFormInOrder("FLERVALG_V4", {
+      ...getFormDefaultValuesForFormVariant("FLERVALG_V4"),
+      naarTilbakeTilJobbenIntervallFlervalg: option,
+    }).map((field) => field.fieldId);
+
+    expect(fieldIds).toEqual([
+      "mulighetForTilbakeTilJobbenFlervalg",
+      "arbeidsgiverFaarDuOppfolgingFlervalg",
+      "naarTilbakeTilJobbenIntervallFlervalg",
+      ...followUps,
+    ]);
+  });
+
   it("shows option descriptions only for variants configured with follow-up text fields", () => {
     const utdypeDescription = "Du får mulighet til å utdype mer";
 
