@@ -1,5 +1,14 @@
 import type { RadioGroupQuestion } from "@/components/form-components/RadioGroup";
 
+const naarTilbakeHvorforLangSykmeldingOptions = [
+  { id: "behandling", label: "Planlagt eller pågående behandling" },
+  {
+    id: "manglende_tilpasning",
+    label: "Manglende eller uklare muligheter for tilpasning på arbeidsplassen",
+  },
+  { id: "andre_forhold", label: "Andre forhold" },
+] as const;
+
 export const radioGroupQuestions = {
   tilbakeTilJobbenHvorSannsynligFlervalg: {
     type: "RADIO_GROUP",
@@ -73,19 +82,29 @@ export const radioGroupQuestions = {
       { id: "3b", label: "Mer enn seks måneder" },
     ],
   },
+  naarTilbakeTilJobbenIntervallFlervalg: {
+    type: "RADIO_GROUP",
+    label: "Hvor lenge tror du at du kommer til å være sykmeldt?",
+    description:
+      "Vi vil vite hva du selv tenker. Ta utgangspunkt fra dagen du ble sykmeldt og frem til du tror du er helt tilbake i jobb.",
+    options: [
+      { id: "under_3_mnd", label: "Under 3 måneder" },
+      { id: "3_til_5_mnd", label: "3-5 måneder" },
+      { id: "6_til_8_mnd", label: "6-8 måneder" },
+      { id: "9_mnd_eller_mer", label: "9 måneder eller mer" },
+    ],
+  },
   naarTilbakeHvorforMerEnnSeksManederFlervalg: {
     type: "RADIO_GROUP",
     label: "Hva er grunnen til at du tror det blir mer enn seks måneder?",
     description: null,
-    options: [
-      { id: "behandling", label: "Planlagt eller pågående behandling" },
-      {
-        id: "manglende_tilpasning",
-        label:
-          "Manglende eller uklare muligheter for tilpasning på arbeidsplassen",
-      },
-      { id: "andre_forhold", label: "Andre forhold" },
-    ],
+    options: [...naarTilbakeHvorforLangSykmeldingOptions],
+  },
+  naarTilbakeHvorforNiManederEllerMerFlervalg: {
+    type: "RADIO_GROUP",
+    label: "Hva er grunnen til at du tror det blir ni måneder eller mer?",
+    description: null,
+    options: [...naarTilbakeHvorforLangSykmeldingOptions],
   },
 } as const satisfies Record<string, RadioGroupQuestion>;
 

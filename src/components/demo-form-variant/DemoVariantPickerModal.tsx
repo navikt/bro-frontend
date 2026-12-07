@@ -17,6 +17,7 @@ const formVariantModalDescriptions: Record<FormVariant, string> = {
   FLERVALG_V1: "Fases ut",
   FLERVALG_V2: "Fases ut",
   FLERVALG_V3: "I bruk for de fleste pilotkontorer",
+  FLERVALG_V4: "I bruk for Innlandet",
   FLERVALG_FRITEKST_V1: "Fases ut",
   FLERVALG_FRITEKST_V2: "Fases ut",
   FLERVALG_FRITEKST_V3: "Fases ut",

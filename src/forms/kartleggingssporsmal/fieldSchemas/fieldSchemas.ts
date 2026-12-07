@@ -44,8 +44,16 @@ export const fieldSchemas = {
     getRadioGroupOptionIds("naarTilbakeTilJobbenFlervalg"),
     requiredFieldErrorMessage,
   ),
+  naarTilbakeTilJobbenIntervallFlervalg: z.enum(
+    getRadioGroupOptionIds("naarTilbakeTilJobbenIntervallFlervalg"),
+    requiredFieldErrorMessage,
+  ),
   naarTilbakeHvorforMerEnnSeksManederFlervalg: z.enum(
     getRadioGroupOptionIds("naarTilbakeHvorforMerEnnSeksManederFlervalg"),
+    requiredFieldErrorMessage,
+  ),
+  naarTilbakeHvorforNiManederEllerMerFlervalg: z.enum(
+    getRadioGroupOptionIds("naarTilbakeHvorforNiManederEllerMerFlervalg"),
     requiredFieldErrorMessage,
   ),
 } satisfies Record<KartleggingsspormalFormFieldId, z.ZodType>;

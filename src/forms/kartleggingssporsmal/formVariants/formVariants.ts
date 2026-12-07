@@ -6,6 +6,7 @@ import { flervalgFritekstV4Config } from "./formVariantConfigs/flervalgFritekstV
 import { flervalgV1Config } from "./formVariantConfigs/flervalgV1Config";
 import { flervalgV2Config } from "./formVariantConfigs/flervalgV2Config";
 import { flervalgV3Config } from "./formVariantConfigs/flervalgV3Config";
+import { flervalgV4Config } from "./formVariantConfigs/flervalgV4Config";
 import type { FormVariant } from "./types/FormVariant";
 
 /**
@@ -19,6 +20,7 @@ export const formVariants = [
   "FLERVALG_V1",
   "FLERVALG_V2",
   "FLERVALG_V3",
+  "FLERVALG_V4",
   "FLERVALG_FRITEKST_V1",
   "FLERVALG_FRITEKST_V2",
   "FLERVALG_FRITEKST_V3",
@@ -29,6 +31,7 @@ export const formVariantConfigs = {
   FLERVALG_V1: flervalgV1Config,
   FLERVALG_V2: flervalgV2Config,
   FLERVALG_V3: flervalgV3Config,
+  FLERVALG_V4: flervalgV4Config,
   FLERVALG_FRITEKST_V1: flervalgFritekstV1Config,
   FLERVALG_FRITEKST_V2: flervalgFritekstV2Config,
   FLERVALG_FRITEKST_V3: flervalgFritekstV3Config,
@@ -39,6 +42,7 @@ const conditionalValidationSchemas = {
   FLERVALG_V1: buildConditionalValidationSchema(flervalgV1Config),
   FLERVALG_V2: buildConditionalValidationSchema(flervalgV2Config),
   FLERVALG_V3: buildConditionalValidationSchema(flervalgV3Config),
+  FLERVALG_V4: buildConditionalValidationSchema(flervalgV4Config),
   FLERVALG_FRITEKST_V1: buildConditionalValidationSchema(
     flervalgFritekstV1Config,
   ),
